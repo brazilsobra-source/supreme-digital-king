@@ -13,6 +13,17 @@ import time
 import requests
 from urllib.parse import quote_plus
 import webbrowser
+import logging
+from logging.handlers import RotatingFileHandler
+from datetime import datetime, timedelta
+import threading
+import uuid
+
+# Optional APScheduler import (graceful fallback)
+try:
+    from apscheduler.schedulers.background import BackgroundScheduler
+except Exception:
+    BackgroundScheduler = None
 
 # ============== CONFIGURATION ==============
 VERSION = "2.0.0"
@@ -40,6 +51,27 @@ try:
 except Exception as e:
     engine = None
     print("TTS init failed:", e)
+
+# ------------------ Logging ------------------
+LOG_PATH = os.path.join(os.path.dirname(__file__), 'assistant.log')
+logger = logging.getLogger('kali_ai')
+if not logger.handlers:
+    logger.setLevel(logging.INFO)
+    try:
+        fh = RotatingFileHandler(LOG_PATH, maxBytes=5 * 1024 * 1024, backupCount=3)
+        fmt = logging.Formatter('%(asctime)s [%(levelname)s] %(message)s')
+        fh.setFormatter(fmt)
+        logger.addHandler(fh)
+    except Exception as e:
+        print('Logger init failed:', e)
+
+# ------------------ Data files ------------------
+FLASHCARD_FILE = os.path.join(os.path.dirname(__file__), 'flashcards.json')
+SCHEDULES_FILE = os.path.join(os.path.dirname(__file__), 'schedules.json')
+PROFILE_FILE = os.path.join(os.path.dirname(__file__), 'user_profile.json')
+
+# Scheduler instance (created in main when available)
+scheduler = None
 
 # ============== CORE FUNCTIONS ==============
 def speak(text):
@@ -104,6 +136,132 @@ def ask_ai(prompt):
             return f"AI error: {response.status_code}"
     except Exception as e:
         return f"Connection error: {str(e)}"
+
+
+# ------------------ Flashcards ------------------
+def _load_json_file(path):
+    try:
+        if os.path.exists(path):
+            with open(path, 'r') as f:
+                return json.load(f)
+    except Exception as e:
+        logger.warning(f"Failed to load {path}: {e}")
+    return []
+
+def _save_json_file(path, data):
+    try:
+        with open(path, 'w') as f:
+            json.dump(data, f, indent=2)
+        return True
+    except Exception as e:
+        logger.error(f"Failed to save {path}: {e}")
+        return False
+
+def add_flashcard(question, answer):
+    cards = _load_json_file(FLASHCARD_FILE) or []
+    cards.append({"id": str(uuid.uuid4())[:8], "q": question, "a": answer})
+    ok = _save_json_file(FLASHCARD_FILE, cards)
+    if ok:
+        logger.info(f"Added flashcard: {question}")
+    return ok
+
+def list_flashcards():
+    return _load_json_file(FLASHCARD_FILE) or []
+
+def study_session(n=10):
+    cards = list_flashcards()
+    if not cards:
+        speak("No flashcards found. Add some first.")
+        return "no_cards"
+    count = min(n, len(cards))
+    for i, c in enumerate(cards[:count], 1):
+        speak(f"Flashcard {i}: {c['q']}")
+        ans = listen(timeout=8)
+        speak(f"Answer: {c['a']}")
+    return f"studied {count}"
+
+
+# ------------------ Scheduling ------------------
+def _load_schedules():
+    return _load_json_file(SCHEDULES_FILE) or []
+
+def _save_schedules(schedules):
+    return _save_json_file(SCHEDULES_FILE, schedules)
+
+def schedule_command(time_str, command_text):
+    """Schedule a command. time_str examples: 'in 10 seconds', 'in 2 minutes', or ISO datetime."""
+    if os.environ.get('ASSISTANT_TEST_MODE') == '1':
+        jobs = _load_schedules()
+        job_id = str(uuid.uuid4())[:8]
+        jobs.append({"id": job_id, "when": time_str, "cmd": command_text})
+        _save_schedules(jobs)
+        logger.info(f"(test) scheduled {command_text} at {time_str}")
+        return f"scheduled (test) {job_id}"
+
+    # Production: try to parse and schedule with APScheduler
+    if BackgroundScheduler is None:
+        return "Scheduler unavailable (install APScheduler)"
+
+    # parse 'in N seconds/minutes/hours'
+    import re
+    m = re.match(r'in\s+(\d+)\s+(seconds|minutes|hours)', time_str)
+    if m:
+        val = int(m.group(1))
+        unit = m.group(2)
+        secs = val * (1 if unit == 'seconds' else 60 if unit == 'minutes' else 3600)
+        run_at = datetime.now() + timedelta(seconds=secs)
+    else:
+        try:
+            run_at = datetime.fromisoformat(time_str)
+        except Exception as e:
+            return f"Unable to parse time: {e}"
+
+    global scheduler
+    if scheduler is None:
+        scheduler = BackgroundScheduler()
+        scheduler.start()
+
+    job = scheduler.add_job(lambda: process_command(command_text), 'date', run_date=run_at)
+    logger.info(f"Scheduled job {job.id} to run {command_text} at {run_at}")
+    return job.id
+
+def list_schedules():
+    if os.environ.get('ASSISTANT_TEST_MODE') == '1':
+        return _load_schedules()
+    if scheduler:
+        return [j.id for j in scheduler.get_jobs()]
+    return []
+
+def cancel_schedule(job_id):
+    if os.environ.get('ASSISTANT_TEST_MODE') == '1':
+        jobs = _load_schedules()
+        jobs = [j for j in jobs if j.get('id') != job_id]
+        _save_schedules(jobs)
+        return True
+    if scheduler:
+        try:
+            scheduler.remove_job(job_id)
+            return True
+        except Exception as e:
+            logger.error(f"Failed to cancel {job_id}: {e}")
+    return False
+
+
+# ------------------ Profile ------------------
+def get_profile():
+    data = {}
+    try:
+        if os.path.exists(PROFILE_FILE):
+            with open(PROFILE_FILE, 'r') as f:
+                data = json.load(f)
+    except Exception as e:
+        logger.warning(f"Failed to load profile: {e}")
+    return data
+
+def set_profile(key, value):
+    profile = get_profile() or {}
+    profile[key] = value
+    return _save_json_file(PROFILE_FILE, profile)
 
 # ============== COMPILER MODULE ==============
 def compile_code(code, language):
@@ -251,6 +409,7 @@ def file_operations(operation):
 def process_command(command):
     """Process all voice commands."""
     command = command.lower()
+    logger.info(f"Processing command: {command}")
     
     # AI Questions
     if any(word in command for word in ["what is", "how", "why", "who", "explain", "ask"]):
@@ -273,6 +432,57 @@ def process_command(command):
                 lang = "python"
             return compile_code(code, lang)
         return "No code provided"
+    
+    # Flashcards
+    if command.startswith('add flashcard'):
+        # expected format: "add flashcard question | answer"
+        parts = command.replace('add flashcard', '').strip()
+        if '|' in parts:
+            q, a = [p.strip() for p in parts.split('|', 1)]
+            ok = add_flashcard(q, a)
+            return 'Added flashcard' if ok else 'Failed to add flashcard'
+        return 'Usage: add flashcard question | answer'
+
+    if command.startswith('study'):
+        # optional: study N
+        import re
+        m = re.search(r'study\s*(\d+)', command)
+        n = int(m.group(1)) if m else 10
+        return study_session(n)
+
+    # Scheduling
+    if command.startswith('schedule '):
+        # schedule <time_str> -> <command>
+        try:
+            _, rest = command.split(' ', 1)
+            if '->' in rest:
+                time_str, cmd_txt = [p.strip() for p in rest.split('->', 1)]
+                return schedule_command(time_str, cmd_txt)
+        except Exception:
+            pass
+        return "Usage: schedule <time> -> <command>  e.g. schedule in 10 seconds -> say hello"
+
+    if command.startswith('list schedules'):
+        return list_schedules()
+
+    if command.startswith('cancel schedule'):
+        parts = command.split()
+        if len(parts) >= 3:
+            return cancel_schedule(parts[2])
+        return 'Usage: cancel schedule <job_id>'
+
+    # Profile
+    if command.startswith('set name'):
+        # set name to <name>
+        if 'to' in command:
+            name = command.split('to',1)[1].strip()
+            ok = set_profile('name', name)
+            return 'Name set' if ok else 'Failed to set name'
+        return 'Usage: set name to <Your Name>'
+
+    if command.startswith('show profile'):
+        return get_profile()
+
     
     # Kali Tools
     for tool in ["nmap", "metasploit", "msfconsole", "airmon", "wireshark", "hydra", "nikto", "sqlmap"]:

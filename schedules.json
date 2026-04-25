@@ -1,0 +1,7 @@
+[
+  {
+    "id": "10ddcbb5",
+    "when": "in 10 seconds",
+    "cmd": "say hello"
+  }
+]

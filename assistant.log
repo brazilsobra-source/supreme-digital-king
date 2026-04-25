@@ -1,0 +1,6 @@
+2026-04-25 01:05:11,710 [INFO] Processing command: what is python
+2026-04-25 01:05:13,625 [INFO] Added flashcard: What is 2+2?
+2026-04-25 01:05:13,626 [INFO] (test) scheduled say hello at in 10 seconds
+2026-04-25 01:05:21,863 [INFO] Processing command: what is python
+2026-04-25 01:05:23,699 [INFO] Added flashcard: What is 2+2?
+2026-04-25 01:05:23,700 [INFO] (test) scheduled say hello at in 10 seconds
