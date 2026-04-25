@@ -1,0 +1,4 @@
+# Kali AI Assistant - Requirements
+speech_recognition>=3.8.1
+pyttsx3>=2.90
+requests>=2.28.0
