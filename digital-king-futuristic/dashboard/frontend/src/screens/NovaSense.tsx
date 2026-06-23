@@ -238,3 +238,14 @@ export default function NovaSense({ systemData }: NovaSenseProps) {
   );
 }
 
+
+{/* Space Elevator */}
+<div className="glass-panel p-3 mt-3">
+  <h3 className="text-sm font-bold text-gold-400">🛗 SPACE ELEVATOR</h3>
+  <p className="text-xs">Status: <span className="text-green-400">Operational</span></p>
+  <p className="text-xs">Cargo: {systemData?.metrics?.elevatorCargo ?? '2,400'} tons</p>
+  <p className="text-xs">Next Launch: T-minus 00:45</p>
+  <div className="w-full bg-black/30 h-1 mt-1 rounded">
+    <div className="h-full bg-gold-400 rounded" style={{ width: `${systemData?.metrics?.elevatorProgress ?? 65}%` }} />
+  </div>
+</div>

@@ -191,3 +191,24 @@ export default function DivineForge({ systemData }: { systemData?: { health?: Sy
   );
 }
 
+
+{/* Reality Hack Quick Panel */}
+<div className="glass-panel p-3 mt-3">
+  <h3 className="text-sm font-bold text-carmine-400">🧪 REALITY HACK</h3>
+  <input
+    type="range"
+    min="8"
+    max="12"
+    step="0.1"
+    defaultValue={systemData?.realityHack?.gravity ?? '9.8'}
+    onChange={async (e) => {
+      await fetch('/api/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command: `set_gravity ${e.target.value}` }),
+      });
+    }}
+    className="w-full mt-1"
+  />
+  <p className="text-xs">Gravity: {systemData?.realityHack?.gravity ?? '9.8'} m/s²</p>
+</div>

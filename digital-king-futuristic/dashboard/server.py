@@ -169,6 +169,8 @@ def _build_frontend_payload_fallback() -> Dict[str, Any]:
     }
 
     metrics_enriched = get_system_metrics() | {
+        "elevatorCargo": random.randint(1000, 5000),
+        "elevatorProgress": random.randint(40, 95),
         "thermal": {
             "intake": random.randint(4500, 6500),
             "heatIndex": random.randint(3800, 4500),
@@ -295,6 +297,7 @@ def _build_frontend_payload_fallback() -> Dict[str, Any]:
         "bio": get_bio_data(),
         "tasks": get_task_matrix(),
         "cognition_engine": "GENESIS v7.1",
+        "sim": {"era": random.choice(["Iron Age", "Steam Age", "AI Era"])},
         "quantum_unified": "ACTIVE",
         "global": {
             "satellites_active": global_data["satellites_active"],

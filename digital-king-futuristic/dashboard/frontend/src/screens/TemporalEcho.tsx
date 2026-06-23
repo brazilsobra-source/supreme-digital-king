@@ -282,3 +282,21 @@ export default function TemporalEcho(_props: TemporalEchoProps) {
   );
 }
 
+
+{/* AI Civilization Simulator */}
+<div className="glass-panel p-3 mt-3">
+  <h3 className="text-sm font-bold text-violet-400">🧬 AI CIVILIZATION SIMULATOR</h3>
+  <p className="text-xs">Era: {systemData?.sim?.era ?? 'Iron Age'}</p>
+  <button
+    onClick={async () => {
+      await fetch('/api/command', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ command: 'sim_evolve' }),
+      });
+    }}
+    className="mt-2 text-xs bg-violet-500/20 px-3 py-1 rounded-full border border-violet-400/30"
+  >
+    Advance 1000 Years
+  </button>
+</div>

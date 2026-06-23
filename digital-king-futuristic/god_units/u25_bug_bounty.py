@@ -55,3 +55,9 @@ async def run_forever() -> None:
         await asyncio.sleep(3600)
 
 UNIT_CLASS = BugBountyHunter
+
+# Added by upgrader
+async def run_dalfox(target: str):
+    import subprocess
+    result = subprocess.run(['dalfox', 'url', target, '--silence'], capture_output=True, text=True, timeout=300)
+    return result.stdout
