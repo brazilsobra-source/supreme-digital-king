@@ -1,0 +1,50 @@
+alpaca_api_key: PK_XXXXXXXX
+alpaca_base_url: https://paper-api.alpaca.markets
+alpaca_secret_key: XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+assistant_personality: girlfriend
+autonomous_mode: true
+company_mode: true
+dashboard_port: 8765
+fb_page_token: ''
+free_api_keys:
+  elevenlabs:
+  - sk_65750c1329f73aab1c63d4f2267ebc0116921207fe3e3513
+  gemini:
+  - AIzaSyAczijTqayKjtJAQdO15R31BabQV0GionU
+  openrouter:
+  - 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
+  stablehorde:
+  - FjAB8qr-QwC-EKhfPsoekA
+google_vision_key: YOUR_GOOGLE_VISION_KEY
+ibm_quantum_token: YOUR_IBM_QUANTUM_TOKEN
+income_target: 500
+insta_password: ''
+insta_username: ''
+kali_safe_mode: true
+kimi_api_key: sk-cfLhWHfWio5Y707lWIw1bUEV8rjbSgSpQBsJERW2j5Z5nWbS
+local_model: qwen2.5-coder:14b
+n2yo_api_key: YOUR_N2YO_API_KEY
+openai_api_key: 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
+porcupine_access_key: u27k84E1oeaH1Cod6onTcsan/e6x4usF60jwj4nBuBFWDbH84iLGtA==
+redis_host: localhost
+redis_port: 6379
+safety:
+  allow_active_network_ops: true
+  allow_system_mutation: false
+  allow_voice_capture: true
+stock_paper_mode: false
+twitter_access_secret: ''
+twitter_access_token: ''
+twitter_api_key: ''
+twitter_api_secret: ''
+twitter_bearer_token: ''
+vault_path: ./vault
+voice:
+  command_duration_seconds: 4
+  enabled: true
+  mode: voice
+  model: en_US-amy-medium
+  voice_output_card: 0
+  voice_output_device: 3
+voice_lang: en
+wake_word_path: digital_king.ppn

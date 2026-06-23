@@ -1,0 +1,17 @@
+[Unit]
+Description=Supreme Digital King Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=love
+WorkingDirectory=/home/love/Desktop/kali_ai_assistant/digital-king-futuristic
+ExecStart=/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/venv/bin/python3 /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/dashboard/server.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

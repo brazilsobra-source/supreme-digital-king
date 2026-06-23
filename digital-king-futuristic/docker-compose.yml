@@ -1,0 +1,33 @@
+services:
+
+  redis:
+    image: redis:7-alpine
+    container_name: supreme-redis
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: .
+    container_name: supreme-backend
+    ports:
+      - "8765:8765"
+
+    depends_on:
+      - redis
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - PYTHONUNBUFFERED=1
+      - DIGITAL_KING_CONFIG=config.yaml
+      - dashboard_port=8765
+
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+

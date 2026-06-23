@@ -1,0 +1,73 @@
+test
+digital-king-futuristic/
+├── beb_main.py
+├── config.yaml
+├── install.sh
+├── requirements.txt
+├── core/
+│   ├── hybrid_brain.py
+│   ├── voice_engine.py
+│   ├── redis_bus.py
+│   └── utils.py
+├── god_units/
+│   ├── u01_cyberguard.py
+│   ├── u02_dev_architect.py
+│   ├── u03_vision_weaver.py
+│   ├── u04_wealth_engine.py
+│   ├── u05_quantum_sim.py
+│   ├── u06_edu_portal.py
+│   ├── u07_content_storm.py
+│   ├── u08_job_hunter.py
+│   ├── u09_trend_prophet.py
+│   ├── u10_firewall_titan.py
+│   ├── u11_vault_keeper.py
+│   ├── u12_system_automator.py
+│   ├── u13_evo_seed.py
+│   ├── u14_blackbox_fixer.py
+│   └── u15_crisis_oracle.py
+├── dashboard/
+│   ├── server.py
+│   └── static/
+│       └── index.html
+├── api_cycler/
+│   └── quota_manager.py
+├── sandbox/
+│   └── evo_environment.py
+└── voice_cloning/
+    └── clone_voice.py
+digital-king-futuristic/
+├── beb_main.py
+├── config.yaml
+├── install.sh
+├── requirements.txt
+├── core/
+│   ├── hybrid_brain.py
+│   ├── voice_engine.py
+│   ├── redis_bus.py
+│   └── utils.py
+├── god_units/
+│   ├── u01_cyberguard.py
+│   ├── u02_dev_architect.py
+│   ├── u03_vision_weaver.py
+│   ├── u04_wealth_engine.py
+│   ├── u05_quantum_sim.py
+│   ├── u06_edu_portal.py
+│   ├── u07_content_storm.py
+│   ├── u08_job_hunter.py
+│   ├── u09_trend_prophet.py
+│   ├── u10_firewall_titan.py
+│   ├── u11_vault_keeper.py
+│   ├── u12_system_automator.py
+│   ├── u13_evo_seed.py
+│   ├── u14_blackbox_fixer.py
+│   └── u15_crisis_oracle.py
+├── dashboard/
+│   ├── server.py
+│   └── static/
+│       └── index.html
+├── api_cycler/
+│   └── quota_manager.py
+├── sandbox/
+│   └── evo_environment.py
+└── voice_cloning/
+    └── clone_voice.py

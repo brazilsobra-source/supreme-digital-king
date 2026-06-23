@@ -1,0 +1,23 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/common/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/bike/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/frodokem/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/sike/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/sig/picnic/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/classic_mceliece/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/hqc/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/kyber/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/ntru/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/ntruprime/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/kem/saber/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/sig/dilithium/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/sig/falcon/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/sig/rainbow/cmake_install.cmake",
+		"/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/build/src/sig/sphincs/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
