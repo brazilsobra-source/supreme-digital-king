@@ -182,6 +182,27 @@ class SelfLearningEngine:
         action = (action or "").strip()
         p = params or {}
 
+        # U21 power actions via execute()/context (safe heavy deps + fallback)
+        # Contract: /api/command routes learn/recall -> action: learn|recall, params in MessageBus payload.
+        if action == "learn":
+            question = str(p.get("question", "")).strip()
+            answer = str(p.get("answer", "")).strip()
+            if not answer:
+                return "U21 learn: missing answer"
+            # store as a single chunk; keep it simple and robust
+            await self.learn_from_text(answer, source="learn_command")
+            # optionally store question too
+            if question:
+                await self.learn_from_text(question, source="learn_command:question")
+            return "U21: learned"
+
+        if action == "recall":
+            question = str(p.get("question", "")).strip()
+            k = int(p.get("k", 3))
+            if not question:
+                return "U21 recall: missing question"
+            return await self.query_knowledge(question, k=k)
+
         if action == "learn_url":
             return await self.learn_from_url(str(p.get("url", "")))
         if action == "learn_text":
@@ -193,6 +214,10 @@ class SelfLearningEngine:
 
 
 UNIT_CLASS = SelfLearningEngine
+
+# U21 power actions via execute()/context (safe heavy deps + fallback)
+# Contract: channel learn_command uses payload {action: learn|recall, params: {...}}
+# The existing run_forever() already routes to learner.handle_command(action, params).
 
 
 class _U21UnitAdapter:

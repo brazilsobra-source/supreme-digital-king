@@ -41,6 +41,15 @@ qiskit>=1.0.0
 qiskit-aer>=0.14.0
 bandit>=1.7.8
 
+# Optional power-algorithm deps (U41/U21/U28). Units import-guard these.
+neal
+chromadb
+sentence-transformers
+prophet
+stable-baselines3
+gym
+
+
 # YouTube Data API (U17)
 google-auth>=2.35.0
 google-auth-oauthlib>=1.2.1
