@@ -1,9 +1,8 @@
-# Docker Containerization - TODO
+# TODO: Fix Railway /health 404
 
-- [x] Step 1: Verify existing `Dockerfile` matches repository layout (frontend build paths, python app entrypoint).
-- [x] Step 2: Verify existing `docker-compose.yml` runs headless FastAPI + Redis and mounts config read-only.
-- [x] Step 3: Improve `.dockerignore` if needed to avoid huge/unnecessary copies.
-- [x] Step 4: Run `docker compose up --build`.
-- [x] Step 5: Smoke test dashboard: `curl http://localhost:8765/health` and `curl http://localhost:8765/` (should return HTML).
-
+- [ ] Update `railway.json` startCommand to run FastAPI via `uvicorn dashboard.server:app` using Railway-provided `$PORT`.
+- [ ] Ensure Redis daemon start still happens before uvicorn.
+- [ ] (Optional) Update Dockerfile CMD to match uvicorn + $PORT strategy if needed.
+- [ ] Commit + push to create a new deployment.
+- [ ] Verify by hitting `<PUBLIC_URL>/health` expecting HTTP 200.
 

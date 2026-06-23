@@ -3,7 +3,7 @@
     "dockerfilePath": "Dockerfile"
   },
   "deploy": {
-    "startCommand": "sh -c 'redis-server --daemonize yes && python3 dashboard/server.py'",
+    "startCommand": "sh -c 'redis-server --daemonize yes && uvicorn dashboard.server:app --host 0.0.0.0 --port $PORT'",
     "healthcheckPath": "/health",
     "restartPolicyType": "ON_FAILURE",
     "numReplicas": 1
