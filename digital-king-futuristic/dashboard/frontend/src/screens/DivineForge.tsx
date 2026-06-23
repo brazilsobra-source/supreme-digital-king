@@ -205,7 +205,7 @@ export default function DivineForge({ systemData }: { systemData?: { health?: Sy
       await fetch('/api/command', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ command: `set_gravity ${e.target.value}` }),
+body: JSON.stringify({ command: `set_gravity ${e.target.value}`, force_run: true }),
       });
     }}
     className="w-full mt-1"

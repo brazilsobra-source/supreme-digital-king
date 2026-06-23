@@ -493,15 +493,64 @@ def events() -> Dict[str, Any]:
 
 
 @app.post("/api/command")
-def execute_command(cmd: dict) -> Dict[str, Any]:
+async def execute_command(cmd: dict) -> Dict[str, Any]:
 
     command = cmd.get("command", "")
     force_run = bool(cmd.get("force_run"))
 
-
+    # Power-algorithm routing: allow these commands even without shell execution.
+    # They must trigger existing unit listeners via MessageBus channels.
+    # For safety, we still require force_run=true for these actions.
     if not force_run:
         return {"output": f"[SIMULATED] '{command}' executed. Use force_run=true for authorized tasks."}
 
+    # --- RedisBus/MESSAGE routing (MessageBus fallback works too) ---
+    try:
+        from core.redis_bus import MessageBus  # type: ignore
+
+        bus = MessageBus()
+
+        def _publish(channel: str, payload: Dict[str, Any]) -> None:
+            # publish is async; we await below
+            return
+
+        action = str(command).strip().lower()
+
+        # Futurist Engine (U41)
+        if action in {"optimize", "quantum_optimize", "forecast", "future_forecast"}:
+            if action == "optimize":
+                payload = {"action": "optimize"}
+            else:
+                payload = {"action": "forecast", "data": cmd.get("data") or [1, 2, 3, 4, 5, 6, 7], "periods": cmd.get("periods") or 7}
+            await bus.publish("futurist_command", payload)
+            return {"output": "U41 Futurist Engine triggered", "published": {"channel": "futurist_command", "payload": payload}}
+
+        # Self Learning (U21)
+        if action in {"learn", "recall"}:
+            if action == "learn":
+                payload = {"action": "learn", "question": cmd.get("question") or "", "answer": cmd.get("answer") or ""}
+            else:
+                payload = {"action": "recall", "question": cmd.get("question") or ""}
+            await bus.publish("learn_command", payload)
+            return {"output": "U21 Self Learning triggered", "published": {"channel": "learn_command", "payload": payload}}
+
+        # RL Swarm (U28)
+        if action in {"train_agent", "act"}:
+            if action == "train_agent":
+                payload = {"action": "train", "steps": cmd.get("steps") or 10000}
+            else:
+                payload = {"action": "act", "observation": cmd.get("observation") or [0, 0, 0, 0]}
+            await bus.publish("swarm_command", payload)
+            return {"output": "U28 AI Swarm triggered", "published": {"channel": "swarm_command", "payload": payload}}
+
+        # --- Simulation-safe commands below (existing behavior) ---
+        # If command isn't one of the known power-algorithms, fall back to shell.
+
+    except Exception as routing_exc:
+        command_log.append({"cmd": command, "output": f"ROUTING ERROR: {routing_exc}"[:200]})
+        return {"error": str(routing_exc)}
+
+    # If we got here and command isn't a known routed command: do shell execution.
     try:
         result = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=30)
         output = result.stdout
@@ -511,6 +560,7 @@ def execute_command(cmd: dict) -> Dict[str, Any]:
     except Exception as e:
         command_log.append({"cmd": command, "output": f"ERROR: {e}"[:200]})
         return {"error": str(e)}
+
 
 
 

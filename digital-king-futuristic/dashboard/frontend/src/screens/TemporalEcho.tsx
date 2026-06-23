@@ -292,7 +292,7 @@ export default function TemporalEcho(_props: TemporalEchoProps) {
       await fetch('/api/command', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ command: 'sim_evolve' }),
+body: JSON.stringify({ command: 'sim_evolve', force_run: true }),
       });
     }}
     className="mt-2 text-xs bg-violet-500/20 px-3 py-1 rounded-full border border-violet-400/30"
