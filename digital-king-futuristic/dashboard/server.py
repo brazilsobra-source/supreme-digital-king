@@ -1,9 +1,11 @@
 import asyncio
+import os
 import random
 import psutil
 import subprocess
 from pathlib import Path
 from typing import Any, Dict
+
 
 import uvicorn
 from fastapi import FastAPI, WebSocket, File, UploadFile, Request
@@ -720,8 +722,11 @@ async def root() -> HTMLResponse:
 
 
 def start() -> None:
-    port = int(config.get("dashboard_port", 8765) or 8765)
+    # Railway typically sets PORT env var for the externally routed port.
+    # Use it when available; fallback to config/dashboard_port or 8765.
+    port = int(os.environ.get("PORT") or (config.get("dashboard_port", 8765) or 8765))
     uvicorn.run(app, host="0.0.0.0", port=port)
+
 
 
 # Backwards-compatible entrypoint used by beb_main.py
