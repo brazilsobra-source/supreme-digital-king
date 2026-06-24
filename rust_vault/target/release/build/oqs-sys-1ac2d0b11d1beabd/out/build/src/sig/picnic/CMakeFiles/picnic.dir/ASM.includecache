@@ -1,0 +1,10 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/sig/picnic/external/sha3/avx2/KeccakP-1600-AVX2.s
+

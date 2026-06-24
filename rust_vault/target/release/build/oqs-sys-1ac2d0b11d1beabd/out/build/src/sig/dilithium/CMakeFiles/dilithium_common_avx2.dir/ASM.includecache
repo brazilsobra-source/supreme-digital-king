@@ -1,0 +1,20 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/sig/dilithium/pqcrystals-dilithium_common_avx2/f1600x4.S
+fips202x4.h
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/sig/dilithium/pqcrystals-dilithium_common_avx2/fips202x4.h
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/sig/dilithium/pqcrystals-dilithium_common_avx2/fips202x4.h
+stddef.h
+-
+stdint.h
+-
+immintrin.h
+-
+

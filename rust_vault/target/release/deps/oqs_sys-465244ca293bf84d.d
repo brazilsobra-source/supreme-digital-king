@@ -1,0 +1,12 @@
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/deps/oqs_sys-465244ca293bf84d.d: /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/src/lib.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/common_bindings.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/kem_bindings.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/sig_bindings.rs
+
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/deps/liboqs_sys-465244ca293bf84d.rlib: /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/src/lib.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/common_bindings.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/kem_bindings.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/sig_bindings.rs
+
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/deps/liboqs_sys-465244ca293bf84d.rmeta: /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/src/lib.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/common_bindings.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/kem_bindings.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/sig_bindings.rs
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/src/lib.rs:
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/common_bindings.rs:
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/kem_bindings.rs:
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out/sig_bindings.rs:
+
+# env-dep:OUT_DIR=/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/rust_vault/target/release/build/oqs-sys-1ac2d0b11d1beabd/out

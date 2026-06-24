@@ -1,0 +1,36 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/poly_mod_3_Phi_n.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/poly_mod_q_Phi_n.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/poly_r2_mul.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/poly_rq_mul.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/poly_rq_to_s3.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_126_509_shufbytes.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_15_509_shufbytes.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_1_509_patience.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_252_509_shufbytes.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_30_509_shufbytes.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_3_509_patience.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_63_509_shufbytes.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/square_6_509_patience.s
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/oqs-sys-0.5.0/liboqs/src/kem/ntru/pqclean_ntruhps2048509_avx2/vec32_sample_iid.s
+
