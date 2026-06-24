@@ -1,0 +1,12 @@
+x__pycache__/
+*.pyc
+.venv/
+node_modules/
+logs/
+dump.rdb
+*.tar.gz
+*.onnx
+voice_samples/
+youtube_*/
+sandbox_temp/
+.vscode/

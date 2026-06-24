@@ -1,0 +1,5 @@
+Company-mode patch notes:
+- Added config.yaml keys: company_mode and income_target.
+- Updated hybrid_brain girlfriend persona to always address user as Sir/Boss.
+- Added startup greeting in beb_main to publish speak event.
+

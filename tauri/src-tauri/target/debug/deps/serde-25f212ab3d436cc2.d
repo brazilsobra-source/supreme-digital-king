@@ -1,0 +1,14 @@
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/deps/serde-25f212ab3d436cc2.d: /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/build/serde-e82603009e3d8a01/out/private.rs
+
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/deps/libserde-25f212ab3d436cc2.rlib: /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/build/serde-e82603009e3d8a01/out/private.rs
+
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/deps/libserde-25f212ab3d436cc2.rmeta: /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs /home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs /home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/build/serde-e82603009e3d8a01/out/private.rs
+
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/lib.rs:
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/integer128.rs:
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/mod.rs:
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/de.rs:
+/home/love/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.228/src/private/ser.rs:
+/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/build/serde-e82603009e3d8a01/out/private.rs:
+
+# env-dep:OUT_DIR=/home/love/Desktop/kali_ai_assistant/digital-king-futuristic/tauri/src-tauri/target/debug/build/serde-e82603009e3d8a01/out

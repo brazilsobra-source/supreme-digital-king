@@ -1,0 +1,79 @@
+# Supreme Digital King 2.0 - Futuristic Edition
+
+app:
+  name: digital-king-futuristic
+  version: "2.0.0"
+  environment: local
+
+wake_word_path: "digital_king.ppn"
+porcupine_access_key: "u27k84E1oeaH1Cod6onTcsan/e6x4usF60jwj4nBuBFWDbH84iLGtA=="
+kimi_api_key: "sk-uIpgCYbYWgIgG2H1XHN9Kmy2Apnp8QIsWDjnDiooGl8aqqhq"
+openai_api_key: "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"
+local_model: "qwen2.5-coder:14b"
+dashboard_port: 8765
+voice_lang: "bn"
+redis_host: "localhost"
+redis_port: 6379
+vault_path: "./vault"
+
+free_api_keys:
+  gemini: ["AIza..."]
+  openrouter: ["sk-or-..."]
+  stablehorde: ["your-key"]
+  elevenlabs: ["your-key"]
+
+dashboard:
+  host: 127.0.0.1
+  port: 8765
+  backend: builtin
+
+orchestrator:
+  safe_mode: true
+  interval_seconds: 3
+  cycle_history_limit: 25
+  background_units_enabled: true
+
+voice:
+  enabled: true
+  mode: text
+  model: en_US-lessac-medium
+  command_duration_seconds: 4
+
+
+voice_cloning:
+  enabled: false
+  model: consent-only-simulation
+
+core:
+  hybrid_weight: 0.5
+  allow_cloud_ai: false
+  allow_local_ollama: true
+  local_model: "qwen2.5-coder:14b"
+
+api_cycler:
+  max_requests_per_window: 120
+  reset_interval_seconds: 60
+
+sandbox:
+  seed_mode: futuristic
+  max_scenarios: 25
+  docker_enabled: false
+  temp_dir: sandbox_temp
+
+safety:
+  allow_active_network_ops: false
+  allow_system_mutation: false
+  allow_social_posting: false
+  allow_voice_capture: true
+  require_human_approval_for_risky_actions: true
+
+
+tracing:
+  enabled: false
+  service_name: digital-king-futuristic
+  otlp_enabled: false
+  otlp_endpoint: http://localhost:4318/v1/traces
+  console_exporter: false
+
+logging:
+  level: INFO

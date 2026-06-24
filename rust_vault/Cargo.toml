@@ -1,0 +1,8 @@
+[package]
+name = "rust_vault"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+oqs = "0.5"
+serde_json = "1"

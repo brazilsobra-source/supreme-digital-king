@@ -1,0 +1,1 @@
+Intent: learning. Routing: u06_edu_portal. Safe-mode dry-run policies are active. Prompt accepted: Write a beginner-friendly programming lesson on Python list comprehensions in Bengali.
